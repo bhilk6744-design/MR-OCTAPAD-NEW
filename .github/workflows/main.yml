@@ -35,6 +35,18 @@ jobs:
           mkdir -p extracted
           unzip -q "$ZIP" -d extracted
 
+      - name: Create debug keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore extracted/debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US"
+
       - name: Build APK
         run: |
           WRAPPER=$(find extracted -type f -name gradlew -print -quit)
