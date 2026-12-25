@@ -17,11 +17,9 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK 35
-        run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
+      - name: Install Android SDK
+        run: |
+          sdkmanager "platforms;android-35" "build-tools;35.0.0" "platform-tools"
 
       - name: Extract project ZIP
         run: |
@@ -32,7 +30,6 @@ jobs:
           fi
           mkdir -p extracted
           unzip -q "$ZIP" -d extracted
-          find extracted -name gradlew -type f
 
       - name: Build APK
         run: |
